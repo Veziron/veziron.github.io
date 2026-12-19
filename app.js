@@ -1,5 +1,4 @@
 const $=s=>document.querySelector(s)
-$('#gallery').innerHTML=[works[2],works[1],works[0],...works.slice(3)].map(([img,url,name,desc])=>`<a href="${url}.html"><img loading="lazy" src="t${img}.webp" alt="${name}"><h3>${name} →</h3><p>${desc}</p></a>`).join('')
 let pos=0
 document.querySelectorAll('article .line button').forEach((b,i)=>b.onclick=()=>{
 pos=(pos+(i?1:-1)+works.length)%works.length
