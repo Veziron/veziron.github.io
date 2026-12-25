@@ -995,73 +995,109 @@
   {
     "name": "ASAP KAIL",
     "id": "asap",
-    "thumb": "assets/tasap.webp",
+    "thumb": "assets/cases-20261225/asap-v7-thumb.webp",
     "category": "Айдентика · графика",
     "tags": [
       "brand"
     ],
     "url": "https://veziron.github.io/asap.html",
-    "description": "Asap Kail — Графический знак артиста и визуальное оформление релиза Flexin: каллиграфия, орнамент, обложка и цифровая среда.",
+    "description": "ASAP KAIL — фирменный знак, визуальная айдентика релиза Flexin, мерч и цифровая среда. Иллюстративные фотографии, визуализации применения айдентики.",
     "frames": [
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-01.webp",
-        "alt": "ASAP KAIL — Графический знак ASAP KAIL и оформление релиза",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-01.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 01",
         "width": 1400,
-        "height": 1020
+        "height": 966
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-02.webp",
-        "alt": "ASAP KAIL — Описание проекта и визуального образа",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-02.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 02",
         "width": 1400,
-        "height": 610
+        "height": 966
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-03.webp",
-        "alt": "ASAP KAIL — Задача и кольцевой орнамент",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-03.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 03",
         "width": 1400,
-        "height": 1050
+        "height": 966
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-04.webp",
-        "alt": "ASAP KAIL — Орнаментальная система",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-04.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 04",
         "width": 1400,
-        "height": 390
+        "height": 966
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-05.webp",
-        "alt": "ASAP KAIL — Рукописный знак и типографика",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-05.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 05",
         "width": 1400,
-        "height": 1030
+        "height": 966
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-06.webp",
-        "alt": "ASAP KAIL — Палитра, металл и контраст",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-06.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 06",
         "width": 1400,
-        "height": 830
+        "height": 870
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-07.webp",
-        "alt": "ASAP KAIL — Обложка релиза Flexin",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-07.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 07",
         "width": 1400,
-        "height": 820
+        "height": 1067
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-08.webp",
-        "alt": "ASAP KAIL — Макет виниловой пластинки",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-08.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 08",
         "width": 1400,
-        "height": 1070
+        "height": 1067
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-09.webp",
-        "alt": "ASAP KAIL — Визуализация музыкального плеера",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-09.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 09",
         "width": 1400,
-        "height": 860
+        "height": 1067
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-asap-10.webp",
-        "alt": "ASAP KAIL — Плеер и завершение кейса",
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-10.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 10",
         "width": 1400,
-        "height": 590
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-11.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 11",
+        "width": 1400,
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-12.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 12",
+        "width": 1400,
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-13.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 13",
+        "width": 1400,
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-14.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 14",
+        "width": 1400,
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-15.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 15",
+        "width": 1400,
+        "height": 1067
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/asap-v7-16.webp",
+        "alt": "ASAP KAIL — фирменный стиль, часть 16",
+        "width": 1400,
+        "height": 1067
       }
     ]
   },
