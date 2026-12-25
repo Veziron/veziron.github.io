@@ -873,74 +873,80 @@
   {
     "name": "OBMEN KG",
     "id": "ob",
-    "thumb": "assets/tobmen.webp",
+    "thumb": "assets/cases-20261225/ob-v7-thumb.webp",
     "category": "Айдентика · полиграфия",
     "tags": [
       "brand",
       "print"
     ],
     "url": "https://veziron.github.io/ob.html",
-    "description": "Obmen.kg — Логотип и печатные материалы для компании по недвижимости. В букву N встроены силуэты домов.",
+    "description": "OBMEN KG — фирменный стиль компании по обмену недвижимости, визуальная система, полиграфия и демонстрационный интерфейс.",
     "frames": [
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-01.webp",
-        "alt": "OBMEN KG — Логотип и архитектурный контекст",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-01.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 01",
         "width": 1400,
-        "height": 900
+        "height": 1060
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-02.webp",
-        "alt": "OBMEN KG — Описание компании по обмену недвижимости",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-02.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 02",
         "width": 1400,
-        "height": 840
+        "height": 1170
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-03.webp",
-        "alt": "OBMEN KG — Задача и аудитория",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-03.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 03",
         "width": 1400,
-        "height": 820
+        "height": 1110
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-04.webp",
-        "alt": "OBMEN KG — Геометрия логотипа",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-04.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 04",
+        "width": 1400,
+        "height": 1100
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-05.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 05",
+        "width": 1400,
+        "height": 1070
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-06.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 06",
+        "width": 1400,
+        "height": 1110
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-07.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 07",
+        "width": 1400,
+        "height": 1100
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-08.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 08",
         "width": 1400,
         "height": 1120
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-05.webp",
-        "alt": "OBMEN KG — Градиент и цветовая идея",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-09.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 09",
         "width": 1400,
-        "height": 620
+        "height": 1130
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-06.webp",
-        "alt": "OBMEN KG — Палитра и носители",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-10.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 10",
         "width": 1400,
-        "height": 860
+        "height": 1040
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-07.webp",
-        "alt": "OBMEN KG — Версии знака и Montserrat",
+        "src": "https://veziron.github.io/assets/cases-20261225/ob-v7-11.webp",
+        "alt": "OBMEN KG — фирменный стиль, часть 11",
         "width": 1400,
-        "height": 1190
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-08.webp",
-        "alt": "OBMEN KG — Геометрический паттерн окон",
-        "width": 1400,
-        "height": 510
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-09.webp",
-        "alt": "OBMEN KG — Визитка и брендированные материалы",
-        "width": 1400,
-        "height": 1120
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-ob-10.webp",
-        "alt": "OBMEN KG — Обложка и внутренние страницы буклета",
-        "width": 1400,
-        "height": 1240
+        "height": 470
       }
     ]
   },

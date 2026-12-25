@@ -28,7 +28,22 @@ function setWallpaper(v){clearCustomWallpaper();state.wall=v;persist('wall',v);a
 function setGlass(v){state.glass=clamp(Number(v),45,95);persist('glass',state.glass);applyTheme()}
 function setOwnWallpaper(file){if(!file)return;if(!file.type.startsWith('image/')){toast('Выберите изображение или анимированный GIF.');return}clearCustomWallpaper();userWallpaperURL=URL.createObjectURL(file);state.wall='custom';const img=$('#user-image-wallpaper');img.style.backgroundImage='url("'+userWallpaperURL+'")';img.hidden=false;applyTheme();toast('Ваши обои установлены до перезагрузки страницы.');if(state.menu==='settings')showSettings()}
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('wall-paused',document.hidden));
-async function fullscreen(){try{if(document.fullscreenElement){await document.exitFullscreen()}else if(document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen()}else toast('Полноэкранный режим недоступен в этом браузере')}catch{toast('Браузер не поддерживает полноэкранный режим')}}
+// Browsers require an explicit gesture for fullscreen. Occupy the viewport immediately,
+ // then request real fullscreen on the first compatible trusted click, just once per visit.
+let initialFullscreenPending=true;
+const fullscreenActive=()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement);
+function canFullscreen(){return Boolean(document.fullscreenEnabled&&document.documentElement.requestFullscreen||document.webkitFullscreenEnabled&&document.documentElement.webkitRequestFullscreen)}
+async function enterFullscreen(){if(document.fullscreenEnabled&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();return}if(document.webkitFullscreenEnabled&&document.documentElement.webkitRequestFullscreen){await document.documentElement.webkitRequestFullscreen();return}}
+async function fullscreen(){initialFullscreenPending=false;try{if(fullscreenActive()){if(document.exitFullscreen)await document.exitFullscreen();else if(document.webkitExitFullscreen)await document.webkitExitFullscreen()}else if(canFullscreen()){await enterFullscreen()}else toast('Полноэкранный режим недоступен в этом браузере')}catch{toast('Браузер не разрешил полноэкранный режим')}}
+document.addEventListener('click',e=>{
+ if(!initialFullscreenPending||!e.isTrusted||e.button!==0)return;
+ const target=e.target;
+ if(!(target instanceof Element))return;
+ if(target.closest('[data-action="fullscreen"],[data-command="fullscreen"]')){initialFullscreenPending=false;return}
+ if(target.closest('a[href],input,textarea,select,[data-command="live"]'))return;
+ initialFullscreenPending=false;
+ if(!fullscreenActive()&&canFullscreen())enterFullscreen().catch(()=>{});
+},{capture:true});
 
 function clock(){let d=new Date(),date=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'short'}).format(d),time=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',hour12:false}).format(d);$('#clock').textContent=date.charAt(0).toUpperCase()+date.slice(1)+' '+time;const mon=new Intl.DateTimeFormat('ru-RU',{month:'long'}).format(d);$('#desk-month').textContent=mon;$('#desk-date').textContent=String(d.getDate());$('#desk-weekday').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long'}).format(d);$('#dock-month').textContent=mon.slice(0,3).toUpperCase();$('#dock-date').textContent=String(d.getDate());renderMiniCalendar(d)}
 function renderMiniCalendar(d){const el=$('#mini-calendar');if(!el)return;const key=d.toDateString();if(el.dataset.date===key)return;el.dataset.date=key;el.replaceChildren();['П','В','С','Ч','П','С','В'].forEach(v=>{const x=document.createElement('span');x.className='m-week';x.textContent=v;el.append(x)});const y=d.getFullYear(),m=d.getMonth(),offset=(new Date(y,m,1).getDay()+6)%7;for(let i=0;i<42;i++){const date=new Date(y,m,i-offset+1),x=document.createElement('span');x.textContent=String(date.getDate());if(date.getMonth()!==m)x.classList.add('m-other');if(date.toDateString()===key)x.classList.add('m-today');el.append(x)}}
