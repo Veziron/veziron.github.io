@@ -351,67 +351,109 @@
   {
     "name": "BIVOL",
     "id": "bv",
-    "thumb": "assets/tb1.webp",
+    "thumb": "assets/cases-20261225/bivol-v12-thumb.webp",
     "category": "Мерч · принты",
     "tags": [
       "merch"
     ],
     "url": "https://veziron.github.io/bv.html",
-    "description": "Bivol — Дизайн мерча, посвящённого Дмитрию Биволу, чемпиону мира по боксу: шесть графических сюжетов для светлых и тёмных футболок.",
+    "description": "Дизайн принтов и мерча, посвящённого Дмитрию Биволу: футболки и кепки. В проекте использован существующий знак спортсмена.",
     "frames": [
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-01.webp",
-        "alt": "BIVOL — Демонстрационный мокап футболки BIVOL",
-        "width": 1400,
-        "height": 980
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-02.webp",
-        "alt": "BIVOL — Описание мерча Дмитрия Бивола и задача",
-        "width": 1400,
-        "height": 920
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-03.webp",
-        "alt": "BIVOL — Монограмма и контрастные версии",
-        "width": 1400,
-        "height": 910
-      },
-      {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-04.webp",
-        "alt": "BIVOL — Футболки: удар и скакалка",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-01.webp",
+        "alt": "BIVOL — Графика коллекции мерча",
         "width": 1400,
         "height": 1000
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-05.webp",
-        "alt": "BIVOL — Шесть графических сюжетов",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-02.webp",
+        "alt": "BIVOL — Задача и решение",
         "width": 1400,
-        "height": 990
+        "height": 620
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-06.webp",
-        "alt": "BIVOL — Сюжеты экипировки и принтов",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-03.webp",
+        "alt": "BIVOL — Применение существующего знака на разных фонах",
+        "width": 1400,
+        "height": 790
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-04.webp",
+        "alt": "BIVOL — Графическая система и иллюстрации",
+        "width": 1400,
+        "height": 1020
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-05.webp",
+        "alt": "BIVOL — Контурный рисунок, композиция и силуэт",
         "width": 1400,
         "height": 970
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-07.webp",
-        "alt": "BIVOL — Футболки с перчатками и экипировкой",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-06.webp",
+        "alt": "BIVOL — Принт на кепке",
         "width": 1400,
-        "height": 1030
+        "height": 1050
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-08.webp",
-        "alt": "BIVOL — Ринг как графический элемент",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-07.webp",
+        "alt": "BIVOL — Варианты размещения принта на передней панели",
         "width": 1400,
-        "height": 1000
+        "height": 970
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-bv-09.webp",
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-08.webp",
+        "alt": "BIVOL — Деталь принта на чёрной кепке",
+        "width": 1400,
+        "height": 890
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-09.webp",
+        "alt": "BIVOL — Четыре принта коллекции",
+        "width": 1400,
+        "height": 870
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-10.webp",
+        "alt": "BIVOL — Два цветовых исполнения футболок",
+        "width": 1400,
+        "height": 900
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-11.webp",
+        "alt": "BIVOL — Сюжетная композиция принта",
+        "width": 1400,
+        "height": 1120
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-12.webp",
+        "alt": "BIVOL — Контрастный силуэт",
+        "width": 1400,
+        "height": 930
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-13.webp",
+        "alt": "BIVOL — Линейная графика",
+        "width": 1400,
+        "height": 1050
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-14.webp",
+        "alt": "BIVOL — Иллюстрация и светлая кепка",
+        "width": 1400,
+        "height": 1080
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-15.webp",
+        "alt": "BIVOL — Чёрная кепка",
+        "width": 1400,
+        "height": 960
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/bivol-v12-16.webp",
         "alt": "BIVOL — Завершение коллекции",
         "width": 1400,
-        "height": 1000
+        "height": 450
       }
     ]
   },
