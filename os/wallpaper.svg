@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1380" viewBox="0 0 2200 1380">
+<defs>
+<linearGradient id="bg" x1=".13" y1=".15" x2=".9" y2=".92"><stop stop-color="#102d48"/><stop offset=".44" stop-color="#244760"/><stop offset="1" stop-color="#534d6e"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a0b8cd"/><stop offset=".55" stop-color="#607999"/><stop offset="1" stop-color="#274761"/></linearGradient>
+<linearGradient id="b" x1=".1" y1=".2" x2=".8" y2=".9"><stop stop-color="#404f76"/><stop offset=".5" stop-color="#8f9bb5"/><stop offset="1" stop-color="#c8b6d4"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3c1a3"/><stop offset=".43" stop-color="#ba8f9e"/><stop offset=".87" stop-color="#6b678f"/></linearGradient>
+<linearGradient id="d" x1=".15" y1=".1" x2=".9" y2=".9"><stop stop-color="#7296af"/><stop offset=".55" stop-color="#305571"/><stop offset="1" stop-color="#142f4b"/></linearGradient>
+<linearGradient id="e" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#213f58"/><stop offset=".55" stop-color="#4e7191"/><stop offset="1" stop-color="#b6c8d3"/></linearGradient>
+<radialGradient id="glow" cx=".8" cy=".23" r=".83"><stop stop-color="#ffcfb7" stop-opacity=".35"/><stop offset="1" stop-color="#d7c1bd" stop-opacity="0"/></radialGradient>
+<filter id="shadow"><feDropShadow dx="0" dy="32" stdDeviation="34" flood-color="#0e2344" flood-opacity=".24"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h2200v1380H0z"/>
+<path fill="url(#b)" d="M-100 920C270 370 740 271 1160 580c240 177 486 224 1140-239v1139H-100Z"/>
+<path filter="url(#shadow)" fill="url(#a)" d="M-70 945C230 265 692-68 1157-107h-1227Z"/>
+<path fill="url(#c)" filter="url(#shadow)" d="M2300-100H870c210 251 278 532 635 606 298 62 552-138 795-183Z"/>
+<path fill="url(#d)" filter="url(#shadow)" d="M-130 1380v-518C431 552 812 759 1177 906c408 164 683 143 1123-151v625Z"/>
+<path fill="url(#e)" d="M-30 1380V1173c355-363 812-336 1127-189 374 175 800 175 1133-58v454Z"/>
+<path fill="url(#glow)" d="M0 0h2200v1380H0z"/>
+<path d="M0 0h2200v1380H0z" opacity=".04" filter="url(#grain)"/>
+</svg>
