@@ -492,68 +492,110 @@
   {
     "name": "РАУНД",
     "id": "round",
-    "thumb": "assets/tround.webp",
+    "thumb": "assets/cases-20261225/round-v7-thumb.webp",
     "category": "Айдентика · мерч",
     "tags": [
       "brand",
       "merch"
     ],
     "url": "https://veziron.github.io/round.html",
-    "description": "Раунд — Логотип и мерч для любителей бокса. Силуэты боксёров объединяют серию футболок и чехлов для телефона.",
+    "description": "РАУНД — айдентика боксёрского клуба: фирменный знак, спортивная визуальная система, мерч, экипировка и демонстрационный веб-интерфейс.",
     "frames": [
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-01.webp",
-        "alt": "РАУНД — Логотип РАУНД и спортивный контекст",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-01.webp",
+        "alt": "РАУНД — фирменный стиль, часть 01",
         "width": 1400,
-        "height": 1050
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-02.webp",
-        "alt": "РАУНД — Описание айдентики боксёрского зала",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-02.webp",
+        "alt": "РАУНД — фирменный стиль, часть 02",
         "width": 1400,
-        "height": 1000
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-03.webp",
-        "alt": "РАУНД — Задача и стилизованная буква Р",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-03.webp",
+        "alt": "РАУНД — фирменный стиль, часть 03",
         "width": 1400,
-        "height": 1050
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-04.webp",
-        "alt": "РАУНД — Леттеринг и цветовые версии",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-04.webp",
+        "alt": "РАУНД — фирменный стиль, часть 04",
         "width": 1400,
-        "height": 1000
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-05.webp",
-        "alt": "РАУНД — Контрастная палитра и графика движений",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-05.webp",
+        "alt": "РАУНД — фирменный стиль, часть 05",
         "width": 1400,
-        "height": 1000
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-06.webp",
-        "alt": "РАУНД — Принты на футболках",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-06.webp",
+        "alt": "РАУНД — фирменный стиль, часть 06",
         "width": 1400,
-        "height": 1050
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-07.webp",
-        "alt": "РАУНД — Два силуэта боксёра",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-07.webp",
+        "alt": "РАУНД — фирменный стиль, часть 07",
         "width": 1400,
-        "height": 1000
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-08.webp",
-        "alt": "РАУНД — Чехлы для телефона",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-08.webp",
+        "alt": "РАУНД — фирменный стиль, часть 08",
         "width": 1400,
-        "height": 950
+        "height": 1045
       },
       {
-        "src": "https://veziron.github.io/assets/cases-20261224/case24-round-09.webp",
-        "alt": "РАУНД — Завершение коллекции мерча",
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-09.webp",
+        "alt": "РАУНД — фирменный стиль, часть 09",
         "width": 1400,
-        "height": 780
+        "height": 850
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-10.webp",
+        "alt": "РАУНД — фирменный стиль, часть 10",
+        "width": 1400,
+        "height": 1136
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-11.webp",
+        "alt": "РАУНД — фирменный стиль, часть 11",
+        "width": 1400,
+        "height": 1135
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-12.webp",
+        "alt": "РАУНД — фирменный стиль, часть 12",
+        "width": 1400,
+        "height": 1136
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-13.webp",
+        "alt": "РАУНД — фирменный стиль, часть 13",
+        "width": 1400,
+        "height": 1136
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-14.webp",
+        "alt": "РАУНД — фирменный стиль, часть 14",
+        "width": 1400,
+        "height": 1136
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-15.webp",
+        "alt": "РАУНД — фирменный стиль, часть 15",
+        "width": 1400,
+        "height": 1135
+      },
+      {
+        "src": "https://veziron.github.io/assets/cases-20261225/round-v7-16.webp",
+        "alt": "РАУНД — фирменный стиль, часть 16",
+        "width": 1400,
+        "height": 1136
       }
     ]
   },
