@@ -45,11 +45,15 @@ function refreshDock(){
  for(const b of $$('[data-open]', $('#dock'))){let id=b.dataset.open;let w=state.windows.get(id);if(id==='finder'&&state.windows.has('viewer'))w=w||state.windows.get('viewer');b.classList.toggle('is-open',id==='finder'||!!w&&!w.closed)}
  $('#active-app').textContent=APPS[state.active]||'Finder';document.body.dataset.hasWindows=String([...state.windows.values()].some(w=>!w.closed&&!w.minimized));
 }
-function focusWindow(id){const w=state.windows.get(id);if(!w||w.closed||w.minimized)return;if(state.active==='viewer'&&id!=='viewer')stopViewer(state.windows.get('viewer'));state.active=id;w.el.style.zIndex=++state.z;for(const [key,x] of state.windows)x.el.classList.toggle('inactive',key!==id);refreshDock();if(id==='viewer')observeViewer(w)}
+function focusWindow(id){const w=state.windows.get(id);if(!w||w.closed||w.minimized)return;if(state.active===id){if(id==='viewer')observeViewer(w);return}if(state.active==='viewer'&&id!=='viewer')stopViewer(state.windows.get('viewer'));state.active=id;w.el.style.zIndex=++state.z;for(const [key,x] of state.windows)x.el.classList.toggle('inactive',key!==id);refreshDock();if(id==='viewer')observeViewer(w)}
 function focusNext(){const open=[...state.windows.values()].filter(x=>!x.closed&&!x.minimized).sort((a,b)=>Number(b.el.style.zIndex)-Number(a.el.style.zIndex));state.active=null;if(open[0])focusWindow(open[0].id);else refreshDock()}
 function defaultBounds(id){
  const {w,h}=area(),m=margin(),bottom=dockSpace(),availH=h-bottom-m,availW=w-2*m;
- if(compact())return {x:m,y:m,w:availW,h:Math.max(220,availH)};
+ if(compact()){
+  const bw=Math.min(availW,Math.max(minSize().w,Math.round(availW*.94)));
+  const bh=Math.min(availH,Math.max(minSize().h,Math.round(availH*(id==='viewer'?.83:.75))));
+  return {x:Math.round((w-bw)/2),y:Math.max(m,Math.round((h-bottom-bh)/2)),w:bw,h:bh}
+ }
  const specs={finder:[1030,760],viewer:[920,760],services:[680,625],about:[610,610],contact:[610,610],apps:[630,535],music:[760,600],calendar:[492,495],calculator:[350,505],notes:[545,540],photos:[750,650],cyberpunk:[570,410],minecraft:[570,410]};
  const [sw,sh]=specs[id]||[610,610];
  const bw=Math.min(sw, id==='finder'?(touch()?w*.90:Math.max(670,w*.64)):availW,availW);
@@ -89,46 +93,99 @@ function observeViewer(win){if(!win||win.id!=='viewer'||win.minimized||state.act
 }
 document.addEventListener('visibilitychange',()=>{const w=state.windows.get('viewer');if(document.hidden)stopViewer(w);else observeViewer(w)});
 
-function closeWindow(id){const w=state.windows.get(id);if(!w)return;if(id==='music')musicAudio.pause();if(w.gameTimer)clearTimeout(w.gameTimer);stopViewer(w);w.closed=true;w.el.remove();state.windows.delete(id);if(id==='viewer')state.selected=null;focusNext();refreshDock()}
+function closeWindow(id){const w=state.windows.get(id);if(!w)return;w.finishDrag?.(false);if(id==='music')musicAudio.pause();if(w.gameTimer)clearTimeout(w.gameTimer);stopViewer(w);w.closed=true;w.el.remove();state.windows.delete(id);if(id==='viewer')state.selected=null;focusNext();refreshDock()}
 function animateFrom(win,origin){
  if(!origin||reduce()||touch())return;
  const r=win.el.getBoundingClientRect();if(!r.width||!r.height)return;
  const x=origin.x+origin.width/2-(r.x+r.width/2),y=origin.y+origin.height/2-(r.y+r.height/2);
  win.el.animate([{opacity:.3,transform:'translate('+x+'px,'+y+'px) scale('+Math.max(.12,origin.width/r.width*.85)+')'},{opacity:1,transform:'none'}],{duration:315,easing:'cubic-bezier(.16,1,.3,1)'});
 }
-function minimizeWindow(id){const w=state.windows.get(id);if(!w||w.minimized)return;stopViewer(w);w.minimized=true;
+function minimizeWindow(id){const w=state.windows.get(id);if(!w||w.minimized)return;w.finishDrag?.(false);stopViewer(w);w.minimized=true;
  const r=w.el.getBoundingClientRect(),target=$('#dock [data-open="'+id+'"]');let duration=reduce()?0:220;
  if(target&&!reduce()){const t=target.getBoundingClientRect(),dx=t.x+t.width/2-(r.x+r.width/2),dy=t.y+t.height/2-(r.y+r.height/2);w.motion=w.el.animate([{opacity:1,transform:'none'},{opacity:.15,transform:'translate('+dx+'px,'+dy+'px) scale(.08)'}],{duration,easing:'cubic-bezier(.4,0,.8,.4)'});}else w.el.classList.add('minimizing');
  setTimeout(()=>{if(w.minimized){w.el.hidden=true;w.el.classList.remove('minimizing')}},duration);focusNext();refreshDock()}
 function restoreWindow(w){w.minimized=false;w.motion?.cancel();w.el.hidden=false;w.el.classList.remove('minimizing');w.el.animate?.([{opacity:.1,transform:'translateY(17px) scale(.98)'},{opacity:1,transform:'none'}],{duration:reduce()?0:200,easing:'ease-out'});focusWindow(w.id)}
+let activeDrag=null;
 function dragStart(ev,win,dir=''){
- if(ev.button!==0&&ev.pointerType!=='touch')return;
+ if(ev.isPrimary===false||(ev.pointerType!=='touch'&&ev.button!==0))return;
  if(win.maximized&&dir)return;
- if(!dir&&ev.target.closest('button,a,input,select,textarea'))return;
+ if(!dir&&ev.target.closest('button,a,input,select,textarea,label,[role=button]'))return;
+ if(activeDrag)activeDrag(false);
  ev.preventDefault();focusWindow(win.id);
- let b={...win.bounds},startX=ev.clientX,startY=ev.clientY;
- let restoreOnMove=!dir&&(win.maximized||win.tile);
- const target=ev.currentTarget,preview=$('#snap-preview'),deskTop=desk.getBoundingClientRect().top;let snap=null,pending=b,raf=0,delta=0;
- target.setPointerCapture(ev.pointerId);document.body.classList.add('motion-active');
- function paint(){raf=0;if(dir){applyBounds(win,pending)}else{win.el.style.transform='translate3d('+(pending.x-b.x)+'px,'+(pending.y-b.y)+'px,0)'}
-  if(snap){const a=boundsFor(snap);Object.assign(preview.style,{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px'});preview.hidden=false}else preview.hidden=true;
+ // The entry animation must never own transform once a pointer grabs the window.
+ win.el.getAnimations?.().forEach(animation=>animation.cancel());
+ win.el.style.animation='none';
+ win.el.classList.add('is-dragging');
+ document.body.classList.add('motion-active');
+ const pointer=ev.pointerId,target=ev.currentTarget,preview=$('#snap-preview'),deskTop=desk.getBoundingClientRect().top;
+ const coarse=ev.pointerType==='touch'||ev.pointerType==='pen'||compact();
+ let b={...win.bounds},startX=ev.clientX,startY=ev.clientY,restoreOnMove=!dir&&(win.maximized||win.tile);
+ let pending={...b},snap=null,raf=0,moved=false,finished=false;
+ try{target.setPointerCapture(pointer)}catch{}
+ function paint(){
+  raf=0;if(finished)return;
+  if(dir)applyBounds(win,pending);
+  else win.el.style.transform='translate3d('+(pending.x-b.x)+'px,'+(pending.y-b.y)+'px,0)';
+  if(snap){
+   const a=boundsFor(snap);
+   Object.assign(preview.style,{left:a.x+'px',top:a.y+'px',width:a.w+'px',height:a.h+'px'});
+   preview.hidden=false;
+  }else preview.hidden=true;
  }
- const move=(e)=>{
-  let dx=e.clientX-startX,dy=e.clientY-startY;delta=Math.max(delta,Math.abs(dx)+Math.abs(dy));
-  if(restoreOnMove){if(delta<6)return;let restore=win.restore||defaultBounds(win.id),ratio=clamp((startX-b.x)/b.w,.15,.85);win.maximized=false;win.tile=null;win.el.classList.remove('maximized');applyBounds(win,{...restore,x:e.clientX-ratio*restore.w,y:e.clientY-deskTop-24});b={...win.bounds};pending=b;startX=e.clientX;startY=e.clientY;dx=0;dy=0;restoreOnMove=false;}
+ function move(e){
+  if(finished||e.pointerId!==pointer)return;
+  let dx=e.clientX-startX,dy=e.clientY-startY;
+  if(!moved&&Math.abs(dx)+Math.abs(dy)<2)return;
+  moved=true;
+  if(restoreOnMove){
+   const restore=win.restore||defaultBounds(win.id),ratio=clamp((startX-b.x)/b.w,.15,.85);
+   win.maximized=false;win.tile=null;win.el.classList.remove('maximized');
+   applyBounds(win,{...restore,x:e.clientX-ratio*restore.w,y:e.clientY-deskTop-24});
+   b={...win.bounds};pending={...b};startX=e.clientX;startY=e.clientY;dx=0;dy=0;restoreOnMove=false;
+  }
   const {w,h}=area(),m=margin(),mn=minSize(),bottom=dockSpace();
-  if(dir){let x=b.x,y=b.y,ww=b.w,hh=b.h;if(dir.includes('e'))ww=clamp(b.w+dx,mn.w,w-b.x-m);if(dir.includes('s'))hh=clamp(b.h+dy,mn.h,h-bottom-b.y);if(dir.includes('w')){x=clamp(b.x+dx,m,b.x+b.w-mn.w);ww=b.w+(b.x-x)}if(dir.includes('n')){y=clamp(b.y+dy,m,b.y+b.h-mn.h);hh=b.h+(b.y-y)}pending=normalizeBounds({x,y,w:ww,h:hh});}
-  else{pending=normalizeBounds({...b,x:b.x+dx,y:b.y+dy});snap=delta>30?(e.clientY<deskTop+15?'full':(!compact()&&e.clientX<16?'left':(!compact()&&e.clientX>w-16?'right':null))):null}
-  if(!raf)raf=requestAnimationFrame(paint)
- };
- const end=(e)=>{if(raf){cancelAnimationFrame(raf);raf=0}win.el.style.transform='';preview.hidden=true;document.body.classList.remove('motion-active');if(delta>4){applyBounds(win,pending);if(snap&&!dir&&e.type!=='pointercancel')tileWindow(win,snap)}target.removeEventListener('pointermove',move);target.removeEventListener('pointerup',end);target.removeEventListener('pointercancel',end)};
- target.addEventListener('pointermove',move);target.addEventListener('pointerup',end);target.addEventListener('pointercancel',end)
+  if(dir){
+   let x=b.x,y=b.y,ww=b.w,hh=b.h;
+   if(dir.includes('e'))ww=clamp(b.w+dx,mn.w,w-b.x-m);
+   if(dir.includes('s'))hh=clamp(b.h+dy,mn.h,h-bottom-b.y);
+   if(dir.includes('w')){x=clamp(b.x+dx,m,b.x+b.w-mn.w);ww=b.w+(b.x-x)}
+   if(dir.includes('n')){y=clamp(b.y+dy,m,b.y+b.h-mn.h);hh=b.h+(b.y-y)}
+   pending=normalizeBounds({x,y,w:ww,h:hh});
+  }else{
+   pending=normalizeBounds({...b,x:b.x+dx,y:b.y+dy});
+   snap=!coarse&&(Math.abs(dx)+Math.abs(dy)>30)?(e.clientY<deskTop+15?'full':(e.clientX<16?'left':(e.clientX>w-16?'right':null))):null;
+  }
+  if(!raf)raf=requestAnimationFrame(paint);
+ }
+ function finish(allowSnap){
+  if(finished)return;finished=true;
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  target.removeEventListener('pointermove',move);
+  target.removeEventListener('pointerup',up);
+  target.removeEventListener('pointercancel',cancel);
+  target.removeEventListener('lostpointercapture',cancel);
+  // Commit exactly the same visual coordinates before dropping the GPU transform.
+  if(moved)applyBounds(win,pending);
+  win.el.style.transform='';win.el.classList.remove('is-dragging');
+  preview.hidden=true;document.body.classList.remove('motion-active');
+  if(allowSnap&&snap&&!dir&&moved)tileWindow(win,snap);
+  if(activeDrag===finish)activeDrag=null;
+  win.finishDrag=null;
+  try{if(target.hasPointerCapture(pointer))target.releasePointerCapture(pointer)}catch{}
+ }
+ function up(e){if(e.pointerId===pointer)finish(true)}
+ function cancel(e){if(e.pointerId===pointer)finish(false)}
+ activeDrag=finish;win.finishDrag=finish;
+ target.addEventListener('pointermove',move);
+ target.addEventListener('pointerup',up);
+ target.addEventListener('pointercancel',cancel);
+ target.addEventListener('lostpointercapture',cancel);
 }
 function createWindow(id){
  const el=document.createElement('section');el.className='app-window';el.dataset.app=id;el.setAttribute('aria-label',APPS[id]);
  el.innerHTML='<div class="titlebar"><div class="traffic"><button aria-label="Закрыть окно" data-win-action="close" data-symbol="×"></button><button aria-label="Свернуть окно" data-win-action="min" data-symbol="−"></button><button aria-label="Развернуть окно" data-win-action="max" data-symbol="⌃"></button></div><div class="window-title">'+escapeHTML(APPS[id])+'</div><div class="title-tools"></div></div><div class="window-content"></div>'+['n','s','e','w','ne','nw','se','sw'].map(d=>'<div class="resize-edge" data-dir="'+d+'" aria-hidden="true"></div>').join('');
  const w={id,el,body:$('.window-content',el),title:$('.window-title',el),tools:$('.title-tools',el),closed:false,minimized:false,maximized:false};
- windowRoot.append(el);state.windows.set(id,w);applyBounds(w,defaultBounds(id));el.addEventListener('pointerdown',()=>focusWindow(id));$('.titlebar',el).addEventListener('pointerdown',e=>dragStart(e,w));$('.titlebar',el).addEventListener('dblclick',e=>{if(!e.target.closest('button'))maximize(w)});$$('.resize-edge',el).forEach(edge=>edge.addEventListener('pointerdown',e=>{e.stopPropagation();dragStart(e,w,edge.dataset.dir)}));$$('[data-win-action]',el).forEach(b=>b.onclick=()=>{const a=b.dataset.winAction;if(a==='close')closeWindow(id);if(a==='min')minimizeWindow(id);if(a==='max')maximize(w)});
+ windowRoot.append(el);state.windows.set(id,w);applyBounds(w,defaultBounds(id));el.addEventListener('pointerdown',e=>{if(!e.target.closest('.traffic'))focusWindow(id)});$('.titlebar',el).addEventListener('pointerdown',e=>dragStart(e,w));$('.titlebar',el).addEventListener('dblclick',e=>{if(!e.target.closest('button,a,input,select,textarea,label'))maximize(w)});$$('.resize-edge',el).forEach(edge=>edge.addEventListener('pointerdown',e=>{e.stopPropagation();dragStart(e,w,edge.dataset.dir)}));$$('[data-win-action]',el).forEach(b=>b.onclick=()=>{const a=b.dataset.winAction;if(a==='close')closeWindow(id);if(a==='min')minimizeWindow(id);if(a==='max')maximize(w)});
  return w
 }
 function openApp(id,options={}){
@@ -348,7 +405,7 @@ const dockEl=$('#dock');let dockRaf=0,dockX=0;
 function resetDock(){for(const b of $$('.dock-item',dockEl)){b.style.removeProperty('--dock-scale');b.style.removeProperty('--dock-lift')}}
 dockEl.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||touch()||reduce())return;dockX=e.clientX;if(!dockRaf)dockRaf=requestAnimationFrame(()=>{dockRaf=0;for(const b of $$('.dock-item',dockEl)){const r=b.getBoundingClientRect(),d=Math.abs(dockX-(r.left+r.width/2)),v=Math.max(0,1-d/125);b.style.setProperty('--dock-scale',String(1+v*v*.20));b.style.setProperty('--dock-lift',(-v*8)+'px')}})});
 dockEl.addEventListener('pointerleave',()=>{if(dockRaf){cancelAnimationFrame(dockRaf);dockRaf=0}resetDock()});
-let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{for(const w of state.windows.values())if(w.maximized||w.tile)applyBounds(w,boundsFor(w.maximized?'full':w.tile));else if(compact())applyBounds(w,defaultBounds(w.id));else applyBounds(w,w.bounds)},60)});
+let resizeTimer;addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{for(const w of state.windows.values()){if(w.finishDrag)continue;if(w.maximized||w.tile)applyBounds(w,boundsFor(w.maximized?'full':w.tile));else applyBounds(w,w.bounds)}},60)});
 function init(){
  const raw=window.VEZIRON_PROJECTS;
  state.projects=Array.isArray(raw)&&raw.length===13?raw:fallbackRows.map(([name,id,thumb,category,tags])=>({name,id,thumb:'assets/'+thumb+'.webp',category,tags:tags.split(' '),url:'https://veziron.github.io/'+id+'.html',description:'',frames:[]}));
