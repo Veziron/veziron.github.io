@@ -250,7 +250,7 @@ function renderViewer(w,p){
    sync();
    doc.querySelector('.end a').onclick=e=>{e.preventDefault();openApp('contact',{service:merch?'Графический дизайн':'Айдентика'})};
   };
-  page.src=merch?'bv.html?v=28':'visson.html?v=27';
+  page.src=merch?'bv.html?v=29':'visson.html?v=27';
   $('.viewer-intro',v).hidden=true;
   $('.viewer-intro',v).style.display='none';
   frames.append(page);
