@@ -237,9 +237,10 @@ function renderViewer(w,p){
  w.body.replaceChildren();const v=document.createElement('div');v.className='viewer';
  v.innerHTML='<section class="viewer-intro"><div class="eyebrow">'+escapeHTML(p.category)+'</div><h2>'+escapeHTML(p.name)+'</h2><p>'+escapeHTML(p.description||'Проект из портфолио VEZIRON.')+'</p><div class="viewer-actions"><button class="primary discuss">'+icon('msg')+'Обсудить похожий проект</button><a class="secondary" href="'+escapeHTML(p.url)+'" target="_blank" rel="noopener">Оригинал кейса '+icon('external')+'</a></div></section><div class="case-frames"></div><footer class="viewer-footer"><button class="secondary" data-open="finder">'+icon('folder')+'Все проекты</button><button class="secondary next-project">Следующий проект</button></footer>';
  w.body.append(v);const frames=$('.case-frames',v);
- if(p.id==='visson'){
+ if(p.id==='visson'||p.id==='bv'){
+  const merch=p.id==='bv';
   const page=document.createElement('iframe');
-  page.title='VISSON — айдентика уличной одежды';
+  page.title=merch?'BIVOL — графика для мерча':'VISSON — айдентика уличной одежды';
   page.style.cssText='display:block;width:100%;border:0;height:80vh';
   page.onload=()=>{
    const doc=page.contentDocument;
@@ -247,9 +248,9 @@ function renderViewer(w,p){
    const sync=()=>{page.style.height=Math.ceil(doc.body.getBoundingClientRect().height)+'px'};
    new ResizeObserver(sync).observe(doc.body);
    sync();
-   doc.querySelector('.end a').onclick=e=>{e.preventDefault();openApp('contact',{service:'Айдентика'})};
+   doc.querySelector('.end a').onclick=e=>{e.preventDefault();openApp('contact',{service:merch?'Графический дизайн':'Айдентика'})};
   };
-  page.src='visson.html?v=27';
+  page.src=merch?'bv.html?v=28':'visson.html?v=27';
   $('.viewer-intro',v).hidden=true;
   $('.viewer-intro',v).style.display='none';
   frames.append(page);
