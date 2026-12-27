@@ -237,7 +237,23 @@ function renderViewer(w,p){
  w.body.replaceChildren();const v=document.createElement('div');v.className='viewer';
  v.innerHTML='<section class="viewer-intro"><div class="eyebrow">'+escapeHTML(p.category)+'</div><h2>'+escapeHTML(p.name)+'</h2><p>'+escapeHTML(p.description||'Проект из портфолио VEZIRON.')+'</p><div class="viewer-actions"><button class="primary discuss">'+icon('msg')+'Обсудить похожий проект</button><a class="secondary" href="'+escapeHTML(p.url)+'" target="_blank" rel="noopener">Оригинал кейса '+icon('external')+'</a></div></section><div class="case-frames"></div><footer class="viewer-footer"><button class="secondary" data-open="finder">'+icon('folder')+'Все проекты</button><button class="secondary next-project">Следующий проект</button></footer>';
  w.body.append(v);const frames=$('.case-frames',v);
- (p.frames.length?p.frames:[{src:p.thumb,alt:p.name}]).forEach((f,i)=>{
+ if(p.id==='visson'){
+  const page=document.createElement('iframe');
+  page.title='VISSON — айдентика уличной одежды';
+  page.style.cssText='display:block;width:100%;border:0;height:80vh';
+  page.onload=()=>{
+   const doc=page.contentDocument;
+   if(!doc||!doc.querySelector('.stage'))return;
+   const sync=()=>{page.style.height=Math.ceil(doc.body.getBoundingClientRect().height)+'px'};
+   new ResizeObserver(sync).observe(doc.body);
+   sync();
+   doc.querySelector('.end a').onclick=e=>{e.preventDefault();openApp('contact',{service:'Айдентика'})};
+  };
+  page.src='visson.html?v=27';
+  $('.viewer-intro',v).hidden=true;
+  $('.viewer-intro',v).style.display='none';
+  frames.append(page);
+ }else (p.frames.length?p.frames:[{src:p.thumb,alt:p.name}]).forEach((f,i)=>{
   const fig=document.createElement('figure');fig.className='frame';
   let media;
   if(f.video){media=document.createElement('video');media.preload='none';media.poster=f.src;media.muted=true;media.playsInline=true;media.loop=true;media.setAttribute('aria-label',f.alt||p.name);media.dataset.video=f.video;media.dataset.caseMedia='';media.dataset.play='0';if(f.width&&f.height){media.width=f.width;media.height=f.height;media.style.aspectRatio=f.width+'/'+f.height}}
