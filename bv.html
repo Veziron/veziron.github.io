@@ -82,7 +82,12 @@ document.querySelectorAll('.pair:not(.caps) figure').forEach(fig=>{
   let current=fig;
   function show(){const copy=current.cloneNode(true);copy.removeAttribute('role');copy.removeAttribute('tabindex');item.replaceChildren(copy);swap.textContent=current===fig.parentElement.firstElementChild?'Белая футболка':'Чёрная футболка'}
   swap.onclick=()=>{current=current.nextElementSibling||current.previousElementSibling;show()};
-  show();modal.showModal();
+  show();
+  if(self!==top){
+    const box=fig.parentElement.getBoundingClientRect();
+    Object.assign(modal.style,{position:'absolute',top:(box.top+scrollY)+'px',bottom:'auto',margin:'0 auto',width:Math.min(620,innerWidth*.88)+'px'});
+  }
+  modal.showModal();
  };
  fig.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fig.click()}};
 });
